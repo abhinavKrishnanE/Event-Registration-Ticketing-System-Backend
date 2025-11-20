@@ -1,3 +1,7 @@
 from django.urls import path
 
-urlpatterns = []
+from .views import CreateEvent
+
+urlpatterns = [
+    path('createevent/', CreateEvent.as_view()),
+]

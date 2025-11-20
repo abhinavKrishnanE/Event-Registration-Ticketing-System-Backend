@@ -1,5 +1,7 @@
 from django.db import models
 
+from user.models import User
+
 
 class Event(models.Model):
     title = models.CharField(max_length=30)
@@ -12,6 +14,7 @@ class Event(models.Model):
     banner = models.ImageField(null=True, blank=True)
     organizer_name = models.CharField(max_length=30)
     organizer_contact = models.CharField(max_length=12)
+    created_by = models.ForeignKey(User, on_delete=models.CASCADE, null=True)
 
 
 class Category(models.Model):
